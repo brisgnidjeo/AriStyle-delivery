@@ -1,0 +1,48 @@
+<div class="login-container">
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="login-card glass-panel">
+        <div class="header">
+            <h1>Welcome Back</h1>
+            <p>Enter your credentials to access the Delivery Admin Panel.</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" formControlName="email" placeholder="admin@example.com"
+                    [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-input-wrapper" style="position: relative;">
+                    <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                        placeholder="••••••••"
+                        [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                        style="width: 100%; padding-right: 40px;">
+                    <button type="button" (click)="showPassword = !showPassword"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #b6b6b6;">
+                        <i class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="actions">
+                <label class="remember-me">
+                    <input type="checkbox">
+                    <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-pass">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary" [disabled]="loginForm.invalid || isLoading">
+                <span *ngIf="!isLoading">Sign In</span>
+                <span *ngIf="isLoading" class="loader"></span>
+            </button>
+        </form>
+    </div>
+</div>

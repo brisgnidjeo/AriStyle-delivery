@@ -1,0 +1,189 @@
+<div class="dashboard-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">Tableau de Bord</h1>
+            <p class="page-subtitle">Bienvenue sur votre espace de gestion AriStyle</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-icon btn-white" (click)="refreshStats()">
+                <i class="material-icons">refresh</i>
+            </button>
+            <button class="btn btn-primary" (click)="openAddDeliveryDialog()">
+                <i class="material-icons">add</i>
+                Nouvelle Livraison
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement des données...</p>
+    </div>
+
+    <div *ngIf="!isLoading && !stats" class="error-state"
+        style="text-align: center; padding: 50px; color: var(--danger);">
+        <i class="material-icons" style="font-size: 48px; margin-bottom: 10px;">error_outline</i>
+        <h3>Erreur de chargement</h3>
+        <p>Impossible de récupérer les données. Vérifiez que le serveur backend (Port 8000) est allumé.</p>
+        <button class="btn btn-primary" (click)="refreshStats()">Réessayer</button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && stats">
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon icon-primary">
+                    <i class="material-icons">inventory_2</i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ stats.total_deliveries || 0 }}</h3>
+                    <p>Total Livraisons</p>
+                    <span class="trend positive">
+                        <i class="material-icons">trending_up</i> +12%
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-success">
+                    <i class="material-icons">check_circle</i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ stats.completed_deliveries || 0 }}</h3>
+                    <p>Livrées</p>
+                    <span class="trend positive">
+                        <i class="material-icons">trending_up</i> +5%
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-warning">
+                    <i class="material-icons">local_shipping</i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ stats.active_drivers || 0 }}</h3>
+                    <p>Livreurs Actifs</p>
+                    <span class="trend neutral">
+                        <i class="material-icons">remove</i> Stable
+                    </span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon icon-info">
+                    <i class="material-icons">attach_money</i>
+                </div>
+                <div class="stat-details">
+                    <h3>250 000 FCFA</h3> <!-- Hardcodé temporairement pour l'effet -->
+                    <p>Revenu Estimé</p>
+                    <span class="trend positive">
+                        <i class="material-icons">trending_up</i> +18%
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Recent Deliveries -->
+            <div class="card main-card">
+                <div class="card-header">
+                    <h2>Activité Récente</h2>
+                    <button class="btn-link">Voir tout</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Statut</th>
+                                <th>Livreur</th>
+                                <th>Montant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let delivery of stats.recent_deliveries">
+                                <td class="id-col">#{{ delivery.id }}</td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="avatar-sm">{{ delivery.customer_name.charAt(0) }}</div>
+                                        <span>{{ delivery.customer_name }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge" [ngClass]="'status-' + delivery.status">
+                                        {{ delivery.status === 'delivered' ? 'Livré' : (delivery.status === 'pending' ?
+                                        'En attente' : 'En cours') }}
+                                    </span>
+                                </td>
+                                <td>{{ delivery.driver ? delivery.driver.first_name + ' ' + delivery.driver.last_name :
+                                    'Non assigné' }}</td>
+                                <td>2 500 FCFA</td>
+                            </tr>
+                            <tr *ngIf="!stats.recent_deliveries || stats.recent_deliveries.length === 0">
+                                <td colspan="5" style="text-align: center; padding: 20px;">Aucune activité récente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Side Stats -->
+            <div class="side-column">
+                <div class="card performance-card">
+                    <div class="card-header">
+                        <h2>Performance</h2>
+                    </div>
+                    <div class="performance-list">
+                        <div class="perf-item">
+                            <div class="perf-label">
+                                <span>Taux de livraison</span>
+                                <span>94%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div class="perf-item">
+                            <div class="perf-label">
+                                <span>Satisfaction Client</span>
+                                <span>4.8/5</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill warning" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card driver-card">
+                    <div class="card-header">
+                        <h2>Top Livreurs</h2>
+                    </div>
+                    <div class="driver-list">
+                        <div class="driver-item">
+                            <div class="avatar">AD</div>
+                            <div class="driver-info">
+                                <h4>Ahmed Driver</h4>
+                                <p>15 courses ajd</p>
+                            </div>
+                            <span class="rank">#1</span>
+                        </div>
+                        <div class="driver-item">
+                            <div class="avatar secondary">JD</div>
+                            <div class="driver-info">
+                                <h4>John Doe</h4>
+                                <p>12 courses ajd</p>
+                            </div>
+                            <span class="rank">#2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

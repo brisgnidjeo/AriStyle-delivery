@@ -1,0 +1,84 @@
+<div class="delivery-list-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1 class="page-title">Gestion des Livraisons</h1>
+            <p class="page-subtitle">{{ filteredDeliveries.length }} livraison(s)</p>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-primary" (click)="openAddDeliveryDialog()">
+                <i class="icon">+</i>
+                Nouvelle livraison
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+        <div class="search-box">
+            <i class="search-icon">🔍</i>
+            <input type="text" placeholder="Rechercher par client ou adresse..." (input)="onSearchChange($event)"
+                [value]="searchTerm" />
+        </div>
+
+        <div class="status-filters">
+            <button *ngFor="let filter of statusFilters" class="filter-btn"
+                [class.active]="selectedStatus === filter.value" (click)="onStatusFilterChange(filter.value)">
+                {{ filter.label }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement des livraisons...</p>
+    </div>
+
+    <!-- Deliveries Grid -->
+    <div *ngIf="!loading && filteredDeliveries.length > 0" class="deliveries-grid">
+        <div *ngFor="let delivery of filteredDeliveries" class="delivery-card">
+            <div class="card-header">
+                <div class="delivery-info">
+                    <span class="delivery-id">#{{ delivery.id }}</span>
+                    <h3 class="customer-name">{{ delivery.customer_name }}</h3>
+                </div>
+                <span class="status-badge" [ngClass]="getStatusClass(delivery.status)">
+                    {{ getStatusLabel(delivery.status) }}
+                </span>
+            </div>
+
+            <div class="card-body">
+                <div class="info-row">
+                    <i class="icon">📍</i>
+                    <p class="address">{{ delivery.address }}</p>
+                </div>
+
+                <div *ngIf="delivery.driver" class="info-row">
+                    <i class="icon">👤</i>
+                    <p class="driver-name">{{ delivery.driver.first_name }} {{ delivery.driver.last_name }}</p>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn btn-secondary btn-sm" (click)="openAssignDialog(delivery)"
+                    *ngIf="!delivery.driver_id">
+                    Assigner
+                </button>
+                <button class="btn btn-outline btn-sm" (click)="openAssignDialog(delivery)" *ngIf="delivery.driver_id">
+                    Réassigner
+                </button>
+                <button class="btn btn-icon btn-sm">
+                    <i>⋮</i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && filteredDeliveries.length === 0" class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>Aucune livraison trouvée</h3>
+        <p>Aucune livraison ne correspond à vos critères de recherche.</p>
+    </div>
+</div>

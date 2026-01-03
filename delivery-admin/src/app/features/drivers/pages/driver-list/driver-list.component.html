@@ -1,0 +1,66 @@
+<div class="driver-list-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1 class="page-title">Gestion des Livreurs</h1>
+            <p class="page-subtitle">{{ drivers.length }} livreur(s)</p>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-primary" (click)="openAddDriverDialog()">
+                <i class="icon">+</i>
+                Nouveau livreur
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Chargement des livreurs...</p>
+    </div>
+
+    <!-- Drivers Grid -->
+    <div *ngIf="!isLoading && drivers.length > 0" class="drivers-grid">
+        <div *ngFor="let driver of drivers" class="driver-card">
+            <div class="card-header">
+                <div class="driver-info">
+                    <span class="driver-id">#{{ driver.id }}</span>
+                    <h3 class="driver-name">{{ driver.first_name }} {{ driver.last_name }}</h3>
+                </div>
+                <span class="status-badge" [ngClass]="driver.status === 'active' ? 'status-active' : 'status-inactive'">
+                    {{ driver.status === 'active' ? 'Disponible' : 'Indisponible' }}
+                </span>
+            </div>
+
+            <div class="card-body">
+                <div class="info-row">
+                    <i class="icon">📧</i>
+                    <p>{{ driver.email }}</p>
+                </div>
+                <div class="info-row">
+                    <i class="icon">📞</i>
+                    <p>{{ driver.phone }}</p>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn-secondary" (click)="viewDetails(driver.id)">Voir détails</button>
+                <div class="footer-actions">
+                    <button class="btn-icon" (click)="openEditDriverDialog(driver)" title="Modifier">
+                        <i class="material-icons">edit</i>
+                    </button>
+                    <button class="btn-icon btn-delete" (click)="deleteDriver(driver.id)" title="Supprimer">
+                        <i class="material-icons">delete</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && drivers.length === 0" class="empty-state">
+        <div class="empty-icon">👤</div>
+        <h3>Aucun livreur trouvé</h3>
+        <p>Ajoutez votre premier livreur pour commencer.</p>
+    </div>
+</div>

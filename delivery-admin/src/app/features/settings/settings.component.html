@@ -1,0 +1,99 @@
+<div class="settings-container">
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">Paramètres</h1>
+        <p class="page-subtitle">Gérez les paramètres de votre compte et de l'application</p>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="settings-section">
+        <h2 class="section-title">Profil Utilisateur</h2>
+
+        <div class="profile-card">
+            <div class="avatar-large">
+                <img [src]="user.avatar" alt="User Avatar" *ngIf="user.avatar">
+                <span *ngIf="!user.avatar">{{ user.name.charAt(0) }}</span>
+            </div>
+            <div class="profile-info">
+                <h3>{{ user.name }}</h3>
+                <p class="email">{{ user.email }}</p>
+                <span class="role-badge">{{ user.role }}</span>
+            </div>
+            <button class="btn btn-outline">Modifier le profil</button>
+        </div>
+    </div>
+
+    <!-- Settings Sections -->
+    <div class="settings-section">
+        <h2 class="section-title">Notifications</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Notifications Push</h4>
+                <p>Recevez des notifications pour les nouvelles commandes</p>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" [checked]="settings.notifications" (change)="toggleSetting('notifications')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Alertes Email</h4>
+                <p>Recevez des emails pour les événements importants</p>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" [checked]="settings.emailAlerts" (change)="toggleSetting('emailAlerts')">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="settings-section">
+        <h2 class="section-title">Préférences</h2>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Mode Sombre</h4>
+                <p>Activer le thème sombre pour l'interface</p>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" [checked]="settings.darkMode" (change)="toggleSetting('darkMode')">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <div class="setting-info">
+                <h4>Assignation Automatique</h4>
+                <p>Assigner automatiquement les livraisons aux livreurs disponibles</p>
+            </div>
+            <label class="toggle">
+                <input type="checkbox" [checked]="settings.autoAssign" (change)="toggleSetting('autoAssign')">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="settings-section danger-zone">
+        <h2 class="section-title">Zone de Danger</h2>
+
+        <div class="danger-actions">
+            <div>
+                <h4>Réinitialiser les données</h4>
+                <p>Effacer toutes les données de test</p>
+            </div>
+            <button class="btn btn-danger" (click)="resetSettings()">Réinitialiser</button>
+        </div>
+
+        <div class="danger-actions">
+            <div>
+                <h4>Supprimer le compte</h4>
+                <p>Supprimer définitivement votre compte</p>
+            </div>
+            <button class="btn btn-danger">Supprimer</button>
+        </div>
+    </div>
+</div>

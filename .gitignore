@@ -1,0 +1,16 @@
+node_modules/
+vendor/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+dist/
+build/
+coverage/
+*.log
+public/storage
+storage/*.key
+.expo/
+web-build/

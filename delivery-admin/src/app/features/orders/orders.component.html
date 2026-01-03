@@ -1,0 +1,96 @@
+<div class="orders-container">
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1 class="page-title">Gestion des Commandes</h1>
+            <p class="page-subtitle">{{ stats.total }} commande(s) au total</p>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-primary">
+                <i class="material-icons">add</i>
+                Nouvelle commande
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card card-panel">
+            <div class="stat-icon pending">📦</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ stats.pending }}</div>
+                <div class="stat-label">En attente</div>
+            </div>
+        </div>
+
+        <div class="stat-card card-panel">
+            <div class="stat-icon processing">⚡</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ stats.processing }}</div>
+                <div class="stat-label">En cours</div>
+            </div>
+        </div>
+
+        <div class="stat-card card-panel">
+            <div class="stat-icon completed">✓</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ stats.completed }}</div>
+                <div class="stat-label">Terminées</div>
+            </div>
+        </div>
+
+        <div class="stat-card card-panel">
+            <div class="stat-icon total">📊</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ stats.total }}</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="orders-table-wrapper card-panel">
+        <h2 class="section-title">Commandes récentes</h2>
+
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Adresse</th>
+                    <th>Montant (FCFA)</th>
+                    <th>Statut</th>
+                    <th>Livreur</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let order of orders">
+                    <td class="order-id">#{{ order.id }}</td>
+                    <td class="customer-name">{{ order.customer_name }}</td>
+                    <td class="text-muted">{{ order.address }}</td>
+                    <td class="amount">2 500 FCFA</td>
+                    <td>
+                        <span class="status-badge" [ngClass]="'status-' + order.status">
+                            {{ getStatusLabel(order.status) }}
+                        </span>
+                    </td>
+                    <td style="font-weight: 500; font-size: 13px;">
+                        {{ order.driver ? order.driver.first_name : 'Non assigné' }}
+                    </td>
+                    <td>
+                        <button class="btn-icon" (click)="openAssignDialog(order)" title="Assigner un livreur">
+                            <i class="material-icons">person_add</i>
+                        </button>
+                        <button class="btn-icon" title="Voir détails" (click)="openViewDialog(order)">
+                            <i class="material-icons">visibility</i>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="orders.length === 0 && !loading">
+                    <td colspan="7" style="text-align: center; padding: 30px;">Aucune commande trouvée.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
